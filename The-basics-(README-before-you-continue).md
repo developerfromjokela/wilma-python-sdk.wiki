@@ -15,11 +15,11 @@ sdk = WilmaSDK() # <-- Initializing SDK
 servers = sdk.getWilmaServers() # <-- Making request to fetch wilma servers
 
 if servers.is_error(): # <-- Checking if any errors occurred
-    print(servers.get_exception())
-    exit(-1)
+    print(servers.get_exception()) # <-- Returns Exception class
+    if servers.get_wilma_error() is not None: # <-- If Wilma server error
+       print(servers.get_wilma_error()) # <-- Getting error as an dist object
 else: 
     print(servers.get_wilma_servers()) # <-- Getting servers list
-    exit(0)
 ````
 Every request is based on `RequestResult` class, which contains functions like:
 - `get_exception`
