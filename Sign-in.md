@@ -39,3 +39,4 @@ If you've already signed in, and have token stored somewhere, call `loginUsingSe
 
 Example:
 `result = sdk.loginUsingSessionId('YOUR_TOKEN')`
+That will return `HomepageResult`.
