@@ -40,3 +40,6 @@ If you've already signed in, and have token stored somewhere, call `loginUsingSe
 Example:
 `result = sdk.loginUsingSessionId('YOUR_TOKEN')`
 That will return `HomepageResult`.
+
+### Token renewing
+When token expires, SDK will throw an exception `wilmasdk.exception.exceptions.TokenExpiredException`. That means that you'll have to run basic login to obtain new token.
