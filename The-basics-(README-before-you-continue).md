@@ -1,4 +1,8 @@
+**LISTEN TO ME CAREFULLY!**
+
 **Wilma's Python SDK requires an API Key from Visma, it doesn't work without that.**
+
+**PLEASE DO NOT OPEN ISSUES ASKING FOR THE API KEY!**
 
 ## Structure
 The SDK essentially provides you the information from API, does the HTTP, JSON conversion, error handling, etc.
