@@ -33,8 +33,9 @@ Marking absences is only possible when lesson notes result's `excuses_allowed` i
 When marking absences, firstly you should retrieve all available absence reasons with this SDK call:
 `getAbsenceReasons`
 
-If successfully executed, it will return `ExcuseReasonsResult` class, which has reasons in `reasons` variable.
+If successfully executed, it will return `ExcuseReasonsResult` class, which has reasons in `reasons['excuses']`, and `reasons['reportDate']`, which needs to be supplied to marking request.
 
+**NOTE:** Absence marking is available, when `reasons['available']` is `True`.
 
 Reason's dict structure:
 ````
@@ -43,6 +44,13 @@ Reason's dict structure:
     'caption': 'Luvallinen poissaolo',
     'explanationAllowed': False
 }
+````
+
+To mark the absence, call it via SDK like in this example:
+````
+absenceReasons = sdk.getAbsenceReasons()
+reason = absenceReasons.reasons['excuses']
+sdk.markAbsence()
 ````
 
 
